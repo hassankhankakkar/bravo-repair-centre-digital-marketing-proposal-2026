@@ -259,16 +259,16 @@ export const JD = [
 export const googleAdsSummary = {
   account: "Bravo Repairs",
   id: "540-136-5670",
-  dateRange: "All Time — Aug 23, 2005 - Jul 5, 2026"
+  dateRange: "All Time — Aug 23, 2015 - Jul 5, 2026"
 };
 
 export const googleAdsStats = [
-  { value: "50,105", label: "TOTAL CLICKS", accent: "sky" },
-  { value: "19,204,426", label: "TOTAL IMPRESSIONS", accent: "sky" },
-  { value: "A$574805.07", label: "TOTAL COST", accent: "sky" },
-  { value: "329,913", label: "CONVERSIONS", accent: "sky" },
-  { value: "A$1.74", label: "AVERAGE CPC", accent: "sky" },
-  { value: "A$11.45", label: "COST / CONVERSION", accent: "sky" }
+  { value: 50105, label: "TOTAL CLICKS", accent: "sky" },
+  { value: 19204426, label: "TOTAL IMPRESSIONS", accent: "sky" },
+  { value: 574805.07, prefix: "A$", decimals: true, label: "TOTAL COST", accent: "sky" },
+  { value: 329913, label: "CONVERSIONS", accent: "sky" },
+  { value: 1.74, prefix: "A$", decimals: true, label: "AVERAGE CPC", accent: "sky" },
+  { value: 11.45, prefix: "A$", decimals: true, label: "COST / CONVERSION", accent: "sky" }
 ];
 
 

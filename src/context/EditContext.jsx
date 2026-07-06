@@ -148,9 +148,27 @@ export function EditableNumber({
     );
   }
 
-  const formattedVal = decimals
-    ? currentVal.toFixed(2)
-    : Math.round(currentVal).toLocaleString("en-AU");
+  const isDecimal = decimals || displayValStr.includes(".");
+
+  const formattedVal = (() => {
+    if (currentVal === parsedVal) {
+      if (isDecimal) {
+        // preserve the exact decimals the user typed or default to 2
+        const fractionDigits = displayValStr.includes(".") 
+          ? displayValStr.split(".")[1].length 
+          : 2;
+        return parsedVal.toLocaleString("en-AU", { 
+          minimumFractionDigits: Math.min(fractionDigits, 2), 
+          maximumFractionDigits: 10 
+        });
+      }
+      return Math.round(parsedVal).toLocaleString("en-AU");
+    }
+    // During animation
+    return isDecimal
+      ? currentVal.toFixed(2)
+      : Math.round(currentVal).toLocaleString("en-AU");
+  })();
 
   return (
     <span ref={ref} className={className}>
