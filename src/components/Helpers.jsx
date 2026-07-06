@@ -76,7 +76,7 @@ export function ScrollReveal({ children, className, delay = 0 }) {
   );
 }
 
-export function StatCard({ value, label, change, suffix, decimals, accent = "amber" }) {
+export function StatCard({ value, label, change, suffix, prefix, decimals, accent = "amber" }) {
   const gradientMap = {
     amber: "from-amber-500 to-orange-500",
     sky: "from-sky-500 to-blue-600",
@@ -91,7 +91,8 @@ export function StatCard({ value, label, change, suffix, decimals, accent = "amb
       <div className={cn("absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r opacity-90", gradientMap[accent])} />
       <div className="flex items-start justify-between gap-2">
         <div className={cn("bg-gradient-to-br bg-clip-text font-display text-[2rem] font-semibold leading-none text-transparent sm:text-[2.2rem]", gradientMap[accent])}>
-          <EditableNumber value={value} suffix={suffix} decimals={decimals} editId={slug} />
+          <EditableNumber value={value} suffix={suffix} prefix={prefix} decimals={decimals} editId={slug} />
+
         </div>
         {change && (
           <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold", isPercentage ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" : "bg-stone-100 text-stone-600")}>
