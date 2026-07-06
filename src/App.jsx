@@ -866,9 +866,9 @@ function GoogleAdsPerformance() {
 
       <ScrollReveal>
         <div className="mb-8 rounded-2xl border border-stone-200 bg-stone-50/50 p-4 text-sm font-medium text-stone-600 flex flex-wrap gap-x-6 gap-y-2">
-          <span>Account: <strong className="text-stone-900">{googleAdsSummary.account}</strong></span>
-          <span>ID: <span className="font-mono text-stone-700">{googleAdsSummary.id}</span></span>
-          <span>Date Range: <strong className="text-stone-900">{googleAdsSummary.dateRange}</strong></span>
+          <span>Account: <strong className="text-stone-900"><EditableText id="gads-account">{googleAdsSummary.account}</EditableText></strong></span>
+          <span>ID: <span className="font-mono text-stone-700"><EditableText id="gads-id">{googleAdsSummary.id}</EditableText></span></span>
+          <span>Date Range: <strong className="text-stone-900"><EditableText id="gads-daterange">{googleAdsSummary.dateRange}</EditableText></strong></span>
         </div>
       </ScrollReveal>
 
