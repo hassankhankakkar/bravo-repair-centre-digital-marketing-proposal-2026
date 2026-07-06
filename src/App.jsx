@@ -58,7 +58,6 @@ import {
   JD,
   googleAdsSummary,
   googleAdsStats,
-  googleAdsTrend,
   campaignBreakdown,
   googleAdsHighlights
 } from './data/reportData';
@@ -881,31 +880,6 @@ function GoogleAdsPerformance() {
         ))}
       </div>
 
-      <ScrollReveal>
-        <ChartCard
-          title="Account Activity Trend"
-          subtitle="Illustrative annual click activity — steady growth, accelerating from 2020 onwards."
-          className="mb-8"
-        >
-          <div className="w-full h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={googleAdsTrend} margin={{ left: -10, right: 8, top: 8 }}>
-                <defs>
-                  <linearGradient id="gAdsTrend" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.4} />
-                    <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0eeec" vertical={false} />
-                <XAxis dataKey="year" tick={{ fontSize: 11, fill: "#78716c" }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: "#78716c" }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={tooltipStyle} />
-                <Area type="monotone" dataKey="clicks" name="Annual Clicks" stroke="#3b82f6" strokeWidth={2.5} fill="url(#gAdsTrend)" />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </ChartCard>
-      </ScrollReveal>
 
       <ScrollReveal>
         <div className="mb-12 rounded-3xl border border-stone-200 bg-white p-7 shadow-sm overflow-x-auto">
@@ -1170,7 +1144,7 @@ function GrowthRoadmap() {
           subtitle="A focused, three-platform strategy — each channel paired with the ad objectives best suited to drive Bravo Repairs Centre's leads and sales."
         />
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-3">
           {lD.map((serv, idx) => {
             const platformSlug = `platform-${slugify(serv.platform)}`;
             return (

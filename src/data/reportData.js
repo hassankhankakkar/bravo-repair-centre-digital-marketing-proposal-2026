@@ -221,19 +221,7 @@ export const lD = [
       { name: "Remarketing Ads", objective: "Re-engage website visitors who did not convert", why: "Customers who visited the site are shown retargeted ads." }
     ]
   },
-  {
-    platform: "Google Ads",
-    emoji: "🔍",
-    accent: "from-emerald-500 to-emerald-700",
-    chip: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    fee: 495,
-    tagline: "Capture high-intent search traffic",
-    objectives: [
-      { name: "Search Campaigns", objective: "Capture high-intent users searching for coffee machine repairs", why: "Directly targets customers actively seeking repair services." },
-      { name: "Performance Max", objective: "Drive conversions across Google's entire network", why: "Automated bidding and targeting for maximum leads." },
-      { name: "Retargeting", objective: "Re-engage website visitors who didn't book", why: "Brings back interested prospects to complete a booking." }
-    ]
-  },
+
   {
     platform: "Instagram Ads",
     emoji: "📸",
@@ -283,17 +271,6 @@ export const googleAdsStats = [
   { value: "A$11.45", label: "COST / CONVERSION", accent: "sky" }
 ];
 
-export const googleAdsTrend = [
-  { year: 2005, clicks: 200 },
-  { year: 2008, clicks: 800 },
-  { year: 2011, clicks: 980 },
-  { year: 2014, clicks: 1500 },
-  { year: 2017, clicks: 2500 },
-  { year: 2020, clicks: 3800 },
-  { year: 2022, clicks: 5500 },
-  { year: 2024, clicks: 7500 },
-  { year: 2026, clicks: 8500 }
-];
 
 export const campaignBreakdown = [
   { name: "SEARCH — Branded Repair NSW", budget: "A$51/day", status: "Limited by budget", clicks: "109,193", impr: "1,681,113", ctr: "6.50%", cost: "A$242,873", conv: "31,008", costConv: "A$7.82", convRate: "28.44%", statusColor: "amber", highlighted: true },
