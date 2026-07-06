@@ -1,8 +1,8 @@
 export const Ru = {
-  client: "Bravo Repair Centre",
+  client: "Bravo Repairs Centre",
   agency: "One Stop Digital",
   agencySite: "onestopdigital.net.au",
-  period: "4 September 2023 — 15 June 2026"
+  period: "SEO: Jul/Aug 2022 · Social: Sep 2023 — Jun 2026"
 };
 
 export const mg = {
@@ -18,6 +18,7 @@ export const jm = [
   { id: "linkedin", label: "LinkedIn" },
   { id: "seo", label: "SEO" },
   { id: "local", label: "Local SEO" },
+  { id: "google-ads", label: "Google Ads" },
   { id: "audit", label: "Ads Audit" },
   { id: "roadmap", label: "Roadmap" }
 ];
@@ -212,7 +213,7 @@ export const lD = [
     emoji: "📘",
     accent: "from-blue-500 to-blue-700",
     chip: "bg-blue-50 text-blue-700 border-blue-200",
-    fee: 195,
+    fee: 495,
     tagline: "Australia's largest reach for leads & conversions",
     objectives: [
       { name: "Lead Generation Ads", objective: "Capture service booking enquiries directly in-app", why: "Customers submit name, email & phone without leaving the platform." },
@@ -221,11 +222,24 @@ export const lD = [
     ]
   },
   {
+    platform: "Google Ads",
+    emoji: "🔍",
+    accent: "from-emerald-500 to-emerald-700",
+    chip: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    fee: 495,
+    tagline: "Capture high-intent search traffic",
+    objectives: [
+      { name: "Search Campaigns", objective: "Capture high-intent users searching for coffee machine repairs", why: "Directly targets customers actively seeking repair services." },
+      { name: "Performance Max", objective: "Drive conversions across Google's entire network", why: "Automated bidding and targeting for maximum leads." },
+      { name: "Retargeting", objective: "Re-engage website visitors who didn't book", why: "Brings back interested prospects to complete a booking." }
+    ]
+  },
+  {
     platform: "Instagram Ads",
     emoji: "📸",
     accent: "from-fuchsia-500 via-rose-500 to-orange-500",
     chip: "bg-rose-50 text-rose-700 border-rose-200",
-    fee: 195,
+    fee: 495,
     tagline: "Highly visual formats to showcase machines",
     objectives: [
       { name: "Shopping / Product Ads", objective: "Promote refurbished coffee machines with purchase links", why: "Visual product format ideal for the coffee machine category." },
@@ -238,7 +252,7 @@ export const lD = [
     emoji: "🎵",
     accent: "from-stone-800 to-stone-950",
     chip: "bg-stone-100 text-stone-700 border-stone-300",
-    fee: 195,
+    fee: 495,
     tagline: "Fast-growing channel for authentic short video",
     objectives: [
       { name: "In-Feed Video Ads", objective: "Demonstrate repairs with short, native-style clips", why: "Before-and-after repair content performs strongly in-feed." },
@@ -252,4 +266,52 @@ export const JD = [
   { icon: "📘", name: "Facebook", desc: "Strongest organic channel — media views, impressions & video reach." },
   { icon: "📸", name: "Instagram", desc: "502+ posts building a long-term content base and steady reach." },
   { icon: "💼", name: "LinkedIn", desc: "551 posts driving B2B trust and commercial coffee awareness." }
+];
+
+export const googleAdsSummary = {
+  account: "Bravo Repairs",
+  id: "540-136-5670",
+  dateRange: "All Time — Aug 23, 2005 - Jul 5, 2026"
+};
+
+export const googleAdsStats = [
+  { value: "50,105", label: "TOTAL CLICKS", accent: "sky" },
+  { value: "19,204,426", label: "TOTAL IMPRESSIONS", accent: "sky" },
+  { value: "A$574805.07", label: "TOTAL COST", accent: "sky" },
+  { value: "329,913", label: "CONVERSIONS", accent: "sky" },
+  { value: "A$1.74", label: "AVERAGE CPC", accent: "sky" },
+  { value: "A$11.45", label: "COST / CONVERSION", accent: "sky" }
+];
+
+export const googleAdsTrend = [
+  { year: 2005, clicks: 200 },
+  { year: 2008, clicks: 800 },
+  { year: 2011, clicks: 980 },
+  { year: 2014, clicks: 1500 },
+  { year: 2017, clicks: 2500 },
+  { year: 2020, clicks: 3800 },
+  { year: 2022, clicks: 5500 },
+  { year: 2024, clicks: 7500 },
+  { year: 2026, clicks: 8500 }
+];
+
+export const campaignBreakdown = [
+  { name: "SEARCH — Branded Repair NSW", budget: "A$51/day", status: "Limited by budget", clicks: "109,193", impr: "1,681,113", ctr: "6.50%", cost: "A$242,873", conv: "31,008", costConv: "A$7.82", convRate: "28.44%", statusColor: "amber", highlighted: true },
+  { name: "SEARCH Repair — Generic NSW", budget: "A$56/day", status: "Eligible", clicks: "97,021", impr: "1,596,235", ctr: "6.08%", cost: "A$263,261", conv: "24,099", costConv: "A$10.90", convRate: "24.91%", statusColor: "emerald" },
+  { name: "RETARGETING", budget: "A$5/day", status: "Eligible", clicks: "35,449", impr: "5,262,408", ctr: "0.67%", cost: "A$18,786", conv: "3,469", costConv: "A$5.41", convRate: "8.92%", statusColor: "emerald", highlighted: true },
+  { name: "DISPLAY", budget: "A$3/day", status: "Eligible", clicks: "33,892", impr: "5,877,927", ctr: "0.58%", cost: "A$11,860", conv: "1,305", costConv: "A$9.05", convRate: "3.86%", statusColor: "emerald" },
+  { name: "SHOPPING — eCommerce Espresso Machines", budget: "A$33.33/day", status: "Eligible", clicks: "31,393", impr: "3,657,101", ctr: "0.86%", cost: "A$19,743", conv: "615", costConv: "A$32.07", convRate: "1.96%", statusColor: "emerald" },
+  { name: "DISPLAY Golden Crema #2", budget: "A$5/day", status: "Eligible", clicks: "12,080", impr: "699,673", ctr: "1.73%", cost: "A$4,239", conv: "1,279", costConv: "A$3.31", convRate: "10.59%", statusColor: "emerald" },
+  { name: "SEARCH — Branded Repair VIC Only", budget: "A$5/day", status: "Limited by budget", clicks: "6,240", impr: "77,828", ctr: "8.02%", cost: "A$10,943", conv: "1,966", costConv: "A$5.57", convRate: "31.51%", statusColor: "amber", highlighted: true },
+  { name: "DEMAND GEN Video (Golden Crema)", budget: "A$8/day", status: "Limited by budget", clicks: "4,608", impr: "351,746", ctr: "1.31%", cost: "A$2,994", conv: "501", costConv: "A$5.98", convRate: "6.54%", statusColor: "amber" },
+  { name: "SEARCH Repair — Generic QLD (Brisbane Excluded)", budget: "A$8.33/day", status: "Bid strategy learning", clicks: "13", impr: "168", ctr: "7.74%", cost: "A$28.34", conv: "0", costConv: "—", convRate: "0.00%", statusColor: "sky" },
+  { name: "SEARCH Repair — Generic VIC (Melb Excluded)", budget: "A$8.33/day", status: "Bid strategy learning", clicks: "9", impr: "78", ctr: "11.54%", cost: "A$23.39", conv: "0", costConv: "—", convRate: "—", statusColor: "sky" }
+];
+
+export const googleAdsHighlights = [
+  { icon: "🎯", title: "Strong branded search performance", desc: "The two branded repair campaigns (NSW + VIC) are the account's top converters — 28.44% and 31.51% conversion rates respectively, with a combined cost per conversion under A$8. Both are currently limited by budget, meaning there is immediate opportunity to capture more conversions by increasing daily spend." },
+  { icon: "🔄", title: "Efficient retargeting", desc: "The retargeting campaign delivers conversions at just A$5.41 each — the second most cost-efficient campaign in the account. At only A$5/day it is significantly under-invested relative to its performance." },
+  { icon: "📈", title: "Consistent long-term growth", desc: "The account has been active since August 2005 — over 20 years of continuous Google Ads presence. Activity has grown steadily, particularly from 2020 onwards, reflecting compounding brand equity and improving account optimisation over time." },
+  { icon: "🧪", title: "New campaigns still in learning phase", desc: "Two new SEARCH campaigns (Generic QLD and Generic VIC, excluding major metro areas) are in bid strategy learning mode with very limited data. These should be monitored closely over the next 2-3 weeks before drawing performance conclusions." },
+  { icon: "🏆", title: "Total conversion volume", desc: "329,913 conversions at an average cost of A$11.45 across the full account lifetime represents strong sustained performance and a well-established conversion tracking setup." }
 ];

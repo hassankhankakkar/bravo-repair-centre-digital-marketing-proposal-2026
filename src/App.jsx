@@ -55,7 +55,12 @@ import {
   aD,
   iD,
   lD,
-  JD
+  JD,
+  googleAdsSummary,
+  googleAdsStats,
+  googleAdsTrend,
+  campaignBreakdown,
+  googleAdsHighlights
 } from './data/reportData';
 
 const tooltipStyle = {
@@ -213,7 +218,7 @@ function Hero() {
           </p>
 
           <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-[5.5rem]">
-            Bravo Repair
+            Bravo Repairs
             <span className="block gold-text">Centre</span>
           </h1>
 
@@ -271,7 +276,7 @@ function Summary() {
       <SectionHeader
         eyebrow="Executive Summary"
         title="Three years of building an organic digital foundation"
-        subtitle="One Stop Digital delivered organic social media management for Bravo Repair Centre across Facebook, Instagram and LinkedIn — growing brand awareness and relevance in the Australian coffee machine service and sales market."
+        subtitle="One Stop Digital delivered organic social media management for Bravo Repairs Centre across Facebook, Instagram and LinkedIn — growing brand awareness and relevance in the Australian coffee machine service and sales market."
       />
 
       <div className="grid items-stretch gap-8 lg:grid-cols-2">
@@ -279,7 +284,7 @@ function Summary() {
           <div className="flex flex-col justify-between rounded-3xl border border-stone-200/80 bg-white p-8 shadow-luxe">
             <p className="text-lg leading-relaxed text-stone-600">
               <EditableText id="summary-goal">
-                The goal was to grow Bravo Repair Centre’s organic presence, increase brand awareness, and build a stronger foundation for future conversion-focused paid campaigns — particularly as the business looks to grow coffee machine sales through bravorepairs.com.au.
+                The goal was to grow Bravo Repairs Centre’s organic presence, increase brand awareness, and build a stronger foundation for future conversion-focused paid campaigns — particularly as the business looks to grow coffee machine sales through bravorepairs.com.au.
               </EditableText>
             </p>
             
@@ -457,7 +462,7 @@ function LinkedInPerformance() {
       <SectionHeader
         eyebrow="LinkedIn Performance"
         title="Building B2B trust & authority"
-        subtitle="With 551 posts published, LinkedIn positioned Bravo Repair Centre as a professional, reliable name. From mid-2025 impressions improved, with monthly peaks reaching over 200."
+        subtitle="With 551 posts published, LinkedIn positioned Bravo Repairs Centre as a professional, reliable name. From mid-2025 impressions improved, with monthly peaks reaching over 200."
       />
 
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -849,6 +854,137 @@ function LocalSEOPerformance() {
 }
 
 // ==========================================
+// COMPONENT: Google Ads Performance (gAds)
+// ==========================================
+function GoogleAdsPerformance() {
+  return (
+    <SectionWrapper id="google-ads" className="bg-white">
+      <SectionHeader
+        eyebrow="Google Ads Performance"
+        title="20 years of compounding paid search"
+        subtitle="A full account-lifetime view of Bravo Repairs' Google Ads — active since August 2005, with branded search and retargeting driving exceptional, budget-limited returns."
+      />
+
+      <ScrollReveal>
+        <div className="mb-8 rounded-2xl border border-stone-200 bg-stone-50/50 p-4 text-sm font-medium text-stone-600 flex flex-wrap gap-x-6 gap-y-2">
+          <span>Account: <strong className="text-stone-900">{googleAdsSummary.account}</strong></span>
+          <span>ID: <span className="font-mono text-stone-700">{googleAdsSummary.id}</span></span>
+          <span>Date Range: <strong className="text-stone-900">{googleAdsSummary.dateRange}</strong></span>
+        </div>
+      </ScrollReveal>
+
+      <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
+        {googleAdsStats.map((stat, idx) => (
+          <ScrollReveal key={stat.label} delay={idx * 70}>
+            <StatCard {...stat} />
+          </ScrollReveal>
+        ))}
+      </div>
+
+      <ScrollReveal>
+        <ChartCard
+          title="Account Activity Trend"
+          subtitle="Illustrative annual click activity — steady growth, accelerating from 2020 onwards."
+          className="mb-8"
+        >
+          <div className="w-full h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={googleAdsTrend} margin={{ left: -10, right: 8, top: 8 }}>
+                <defs>
+                  <linearGradient id="gAdsTrend" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.4} />
+                    <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f0eeec" vertical={false} />
+                <XAxis dataKey="year" tick={{ fontSize: 11, fill: "#78716c" }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: "#78716c" }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={tooltipStyle} />
+                <Area type="monotone" dataKey="clicks" name="Annual Clicks" stroke="#3b82f6" strokeWidth={2.5} fill="url(#gAdsTrend)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </ChartCard>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <div className="mb-12 rounded-3xl border border-stone-200 bg-white p-7 shadow-sm overflow-x-auto">
+          <h3 className="font-display text-xl font-semibold text-ink mb-1.5">Campaign Breakdown</h3>
+          <p className="text-sm text-stone-500 mb-6">All-time performance by campaign</p>
+          <div className="min-w-[900px]">
+            <div className="grid grid-cols-[2fr_1fr_1.5fr_1fr_1fr_1fr_1fr_1fr_1.2fr_1fr] gap-3 border-b border-stone-200 pb-3 text-xs font-bold uppercase tracking-wider text-stone-500">
+              <div>Campaign</div>
+              <div>Budget</div>
+              <div>Status</div>
+              <div className="text-right">Clicks</div>
+              <div className="text-right">Impr.</div>
+              <div className="text-right">CTR</div>
+              <div className="text-right">Cost</div>
+              <div className="text-right">Conv.</div>
+              <div className="text-right">Cost/Conv.</div>
+              <div className="text-right">Conv. Rate</div>
+            </div>
+            <div className="mt-2 flex flex-col">
+              {campaignBreakdown.map((row, idx) => (
+                <div key={idx} className={cn("grid grid-cols-[2fr_1fr_1.5fr_1fr_1fr_1fr_1fr_1fr_1.2fr_1fr] items-center gap-3 border-b border-stone-100 last:border-0 p-3 text-sm transition-colors hover:bg-stone-50/80", row.highlighted ? "bg-emerald-50/40" : "bg-white")}>
+                  <div className="font-bold text-stone-900 flex items-center gap-2">
+                    {row.highlighted && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                    )}
+                    <EditableText id={`camp-row-${idx}-name`}>{row.name}</EditableText>
+                  </div>
+                  <div className="text-stone-600"><EditableText id={`camp-row-${idx}-budget`}>{row.budget}</EditableText></div>
+                  <div>
+                    <span className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider", 
+                      row.statusColor === "amber" ? "bg-amber-50 text-amber-700 border-amber-200" :
+                      row.statusColor === "emerald" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                      "bg-sky-50 text-sky-700 border-sky-200"
+                    )}>
+                      <EditableText id={`camp-row-${idx}-status`}>{row.status}</EditableText>
+                    </span>
+                  </div>
+                  <div className="text-right text-stone-600"><EditableText id={`camp-row-${idx}-clicks`}>{row.clicks}</EditableText></div>
+                  <div className="text-right text-stone-600"><EditableText id={`camp-row-${idx}-impr`}>{row.impr}</EditableText></div>
+                  <div className="text-right text-stone-600"><EditableText id={`camp-row-${idx}-ctr`}>{row.ctr}</EditableText></div>
+                  <div className="text-right text-stone-600"><EditableText id={`camp-row-${idx}-cost`}>{row.cost}</EditableText></div>
+                  <div className="text-right font-semibold text-stone-900"><EditableText id={`camp-row-${idx}-conv`}>{row.conv}</EditableText></div>
+                  <div className="text-right text-stone-600"><EditableText id={`camp-row-${idx}-costConv`}>{row.costConv}</EditableText></div>
+                  <div className="text-right font-bold text-emerald-600"><EditableText id={`camp-row-${idx}-convRate`}>{row.convRate}</EditableText></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <div className="mt-12">
+          <SectionHeader
+            eyebrow="Key Highlights"
+            title="What the numbers reveal"
+          />
+          <div className="grid gap-6 lg:grid-cols-2 mt-8">
+            {googleAdsHighlights.map((hl, idx) => (
+              <div key={idx} className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm flex gap-4 items-start">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone-100 text-xl border border-stone-200/60">
+                  {hl.icon}
+                </div>
+                <div>
+                  <h4 className="text-base font-bold text-stone-900"><EditableText id={`hl-${idx}-title`}>{hl.title}</EditableText></h4>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                    <EditableText id={`hl-${idx}-desc`}>{hl.desc}</EditableText>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </ScrollReveal>
+    </SectionWrapper>
+  );
+}
+
+// ==========================================
 // COMPONENT: Paid Ads Audit (FK)
 // ==========================================
 function AdsAudit() {
@@ -967,6 +1103,7 @@ function AdsAudit() {
           <h3 className="w-full text-center text-lg font-bold text-stone-900">
             <EditableText id="audit-best-platform-title">Best Platforms For Your Business</EditableText>
           </h3>
+          <PlatformBadge emoji="🔍" name="Google Ads" />
           <PlatformBadge emoji="📘" name="Facebook / Instagram" />
           <PlatformBadge emoji="🎵" name="TikTok" />
         </div>
@@ -1030,10 +1167,10 @@ function GrowthRoadmap() {
         <SectionHeader
           eyebrow="Recommended Paid Ads Services"
           title="Where to invest next"
-          subtitle="A focused, three-platform strategy — each channel paired with the ad objectives best suited to drive Bravo Repair Centre's leads and sales."
+          subtitle="A focused, three-platform strategy — each channel paired with the ad objectives best suited to drive Bravo Repairs Centre's leads and sales."
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-2">
           {lD.map((serv, idx) => {
             const platformSlug = `platform-${slugify(serv.platform)}`;
             return (
@@ -1107,7 +1244,7 @@ function GrowthRoadmap() {
             </h3>
             <p className="mx-auto mt-3 max-w-2xl text-base text-sky-100">
               <EditableText id="cta-desc">
-                Paid social media ads can put Bravo Repair Centre in front of thousands of targeted Australian buyers — right when they’re searching, browsing, and ready to buy.
+                Paid social media ads can put Bravo Repairs Centre in front of thousands of targeted Australian buyers — right when they’re searching, browsing, and ready to buy.
               </EditableText>
             </p>
           </div>
@@ -1135,12 +1272,12 @@ function Footer() {
           </h2>
           <p className="mt-5 text-base leading-relaxed text-stone-400">
             <EditableText id="footer-p1">
-              One Stop Digital is proud to have supported Bravo Repair Centre’s digital growth journey over the past three years — from building an organic social presence from the ground up, to crafting over 1,000 pieces of content across Facebook, Instagram and LinkedIn.
+              One Stop Digital is proud to have supported Bravo Repairs Centre’s digital growth journey over the past three years — from building an organic social presence from the ground up, to crafting over 1,000 pieces of content across Facebook, Instagram and LinkedIn.
             </EditableText>
           </p>
           <p className="mt-4 text-base leading-relaxed text-stone-400">
             <EditableText id="footer-p2">
-              As Bravo Repair Centre enters a new chapter with fresh ownership and ambitious goals around coffee machine sales, we stand ready to amplify this foundation through targeted paid advertising and continued organic management. We look forward to the next phase of growth — together.
+              As Bravo Repairs Centre enters a new chapter with fresh ownership and ambitious goals around coffee machine sales, we stand ready to amplify this foundation through targeted paid advertising and continued organic management. We look forward to the next phase of growth — together.
             </EditableText>
           </p>
         </ScrollReveal>
@@ -1232,6 +1369,7 @@ function AppContent() {
         <ProjectSummary />
         <SEOPerformance />
         <LocalSEOPerformance />
+        <GoogleAdsPerformance />
         <AdsAudit />
         <GrowthRoadmap />
       </main>

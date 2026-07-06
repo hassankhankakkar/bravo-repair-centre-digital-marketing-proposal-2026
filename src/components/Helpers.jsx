@@ -161,7 +161,7 @@ export function BravoLogo({ className, light = false }) {
     <span className={cn("inline-flex items-center gap-2 font-extrabold tracking-tight", className)}>
       <span className="text-xl">☕</span>
       <span className={cn("leading-none", light ? "text-white" : "text-stone-900")}>
-        <span>BRAVO</span> <span className="text-red-600">REPAIR</span>
+        <span>BRAVO</span> <span className="text-red-600">REPAIRS</span>
       </span>
     </span>
   );
