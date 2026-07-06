@@ -114,8 +114,8 @@ function Header() {
   return (
     <header className={cn(
       "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-      scrolled 
-        ? "border-b border-stone-200/70 bg-[#faf8f5]/85 shadow-[0_1px_20px_rgba(26,23,20,0.06)] backdrop-blur-xl" 
+      scrolled
+        ? "border-b border-stone-200/70 bg-[#faf8f5]/85 shadow-[0_1px_20px_rgba(26,23,20,0.06)] backdrop-blur-xl"
         : "bg-transparent"
     )}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
@@ -200,7 +200,7 @@ function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_22%,rgba(212,161,74,0.22),transparent_55%)]" />
         <div className="grain absolute inset-0 opacity-[0.06] mix-blend-overlay" />
       </div>
-      
+
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 py-32 sm:px-8">
@@ -286,7 +286,7 @@ function Summary() {
                 The goal was to grow Bravo Repairs Centre’s organic presence, increase brand awareness, and build a stronger foundation for future conversion-focused paid campaigns — particularly as the business looks to grow coffee machine sales through bravorepairs.com.au.
               </EditableText>
             </p>
-            
+
             <blockquote className="relative mt-8 rounded-2xl bg-gradient-to-br from-gold-50 to-gold-100/50 p-7 ring-1 ring-gold-200/60">
               <span className="absolute -top-3 left-6 font-display text-5xl leading-none text-gold-400">“</span>
               <p className="font-display text-base font-medium italic leading-relaxed text-ink">
@@ -524,7 +524,7 @@ function ProjectSummary() {
     <SectionWrapper id="project" className="relative overflow-hidden bg-ink">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(212,161,74,0.12),transparent_45%)]" />
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-overlay" />
-      
+
       <SectionHeader
         light
         eyebrow="3-Year Project Summary"
@@ -576,7 +576,7 @@ function ProjectSummary() {
                 </div>
               ))}
             </div>
-            
+
             <div className="mt-6 rounded-2xl border border-gold-400/20 bg-gold-400/5 p-5">
               <p className="text-sm font-semibold text-gold-300">
                 <EditableText id="dir-publish-title">Publishing & Scheduling</EditableText>
@@ -698,15 +698,15 @@ function SEOPerformance() {
                 <EditableText id="seo-stat-highlight-desc3">— up from 22 (a 59% gain).</EditableText>
               </span>
             </div>
-            
+
             <div className="h-px bg-stone-200" />
-            
+
             <p className="text-sm leading-relaxed text-stone-600">
               <EditableText id="seo-stat-block-p">
                 Strategy focused on improving keyword quality over volume. Top 3 positions generate the highest visibility, strongest click-through rates and the greatest opportunity to drive qualified leads.
               </EditableText>
             </p>
-            
+
             <p className="rounded-xl bg-gold-50 p-3 text-xs leading-relaxed text-gold-700">
               <EditableText id="seo-stat-block-note">
                 Note: Google Search Console only retains performance data from February 2025 onwards — earlier improvements are confirmed via keyword tracking dating back to July 2022.
@@ -835,9 +835,9 @@ function LocalSEOPerformance() {
                 </span>
               </p>
             </div>
-            
+
             <div className="h-px bg-stone-200" />
-            
+
             <p className="text-sm leading-relaxed text-stone-600">
               <EditableText id="local-card-p1">The profile drove</EditableText>{" "}
               <span className="font-bold text-emerald-700">
@@ -860,7 +860,7 @@ function GoogleAdsPerformance() {
     <SectionWrapper id="google-ads" className="bg-white">
       <SectionHeader
         eyebrow="Google Ads Performance"
-        title="20 years of compounding paid search"
+        title="11 years of compounding paid search"
         subtitle="A full account-lifetime view of Bravo Repairs' Google Ads — active since August 2005, with branded search and retargeting driving exceptional, budget-limited returns."
       />
 
@@ -909,10 +909,10 @@ function GoogleAdsPerformance() {
                   </div>
                   <div className="text-stone-600"><EditableText id={`camp-row-${idx}-budget`}>{row.budget}</EditableText></div>
                   <div>
-                    <span className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider", 
+                    <span className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider",
                       row.statusColor === "amber" ? "bg-amber-50 text-amber-700 border-amber-200" :
-                      row.statusColor === "emerald" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
-                      "bg-sky-50 text-sky-700 border-sky-200"
+                        row.statusColor === "emerald" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                          "bg-sky-50 text-sky-700 border-sky-200"
                     )}>
                       <EditableText id={`camp-row-${idx}-status`}>{row.status}</EditableText>
                     </span>
@@ -1173,7 +1173,7 @@ function GrowthRoadmap() {
                       <EditableText id={`${platformSlug}-tagline`}>{serv.tagline}</EditableText>
                     </p>
                   </div>
-                  
+
                   <div className="flex flex-1 flex-col gap-3 p-5 bg-stone-50/50">
                     {serv.objectives.map((obj, oIdx) => {
                       const objSlug = `${platformSlug}-obj-${oIdx}`;
@@ -1236,7 +1236,7 @@ function Footer() {
     <footer className="relative overflow-hidden bg-ink px-5 py-24 sm:px-8 lg:py-32">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(212,161,74,0.14),transparent_55%)]" />
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-overlay" />
-      
+
       <div className="relative mx-auto max-w-4xl text-center">
         <ScrollReveal>
           <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gold-400/10 text-3xl ring-1 ring-gold-400/20">☕</span>
@@ -1288,7 +1288,7 @@ function EditReportOverlay() {
           ✏️ Edit mode is on — click any highlighted text or number to change it. Changes save automatically in your browser.
         </div>
       )}
-      
+
       <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-2">
         {editing && hasEdits && (
           <button
@@ -1302,13 +1302,13 @@ function EditReportOverlay() {
             ↺ Reset edits
           </button>
         )}
-        
+
         <button
           onClick={toggle}
           className={cn(
             "flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold shadow-luxe ring-1 transition focus:outline-none",
-            editing 
-              ? "bg-emerald-600 text-white ring-emerald-500 hover:bg-emerald-700" 
+            editing
+              ? "bg-emerald-600 text-white ring-emerald-500 hover:bg-emerald-700"
               : "bg-ink text-gold-200 ring-gold-400/30 hover:bg-stone-800"
           )}
         >
